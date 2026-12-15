@@ -36,6 +36,8 @@ type Project = {
   demo?: string;
   source?: string;
   release?: { version: string; url: string };
+  listing?: string;
+  related?: { title: Copy; url: string };
   screenshot?: string;
   screenshotAlt?: Copy;
   recording?: { src: string; captions: string };
@@ -79,6 +81,38 @@ export const projects: Project[] = [
     status: ["Desplegado", "Deployed"],
     demo: "https://factura-facil-ai.vercel.app",
     source: "https://github.com/LarryJVargas/FacturaFacilAI",
+  },
+  {
+    slug: "facturafacilai-invoice-assistant",
+    title: "FacturaFacilAI – Invoice Assistant",
+    mark: "AI",
+    color: "lime",
+    category: "AI AGENT SKILL",
+    summary: [
+      "Skill independiente para preparar borradores de facturas, validar cálculos financieros, organizar pagos informados por el usuario y generar resúmenes separados por moneda.",
+      "An independent AI Agent Skill for preparing invoice drafts, validating financial calculations, organizing user-reported payments, and generating currency-separated summaries.",
+    ],
+    contribution: [
+      "Diseñé las instrucciones, plantillas reutilizables y reglas de validación. Validé la estructura con el validador oficial de Agent Skills y probé su comportamiento en Codex antes de publicarla en Agensi.",
+      "Designed the instructions, reusable templates, and validation rules. Checked the structure with the official Agent Skills validator and tested its behavior in Codex before publishing it on Agensi.",
+    ],
+    architecture: [
+      "Skill portable y sin backend propio ni integraciones externas. Trabaja con la información proporcionada en la conversación o archivos disponibles; identifica datos faltantes y discrepancias, sin verificar pagos ni certificar cumplimiento fiscal.",
+      "A portable Skill with no dedicated backend or external integrations. It works with information provided in the conversation or available files; it identifies missing data and discrepancies without verifying payments or certifying tax compliance.",
+    ],
+    stack: [
+      "AI Agent Skills",
+      "OpenAI Codex",
+      "Markdown",
+      "Financial Validation",
+      "Structured Workflows",
+    ],
+    status: ["Publicada en Agensi · Gratis", "Published on Agensi · Free"],
+    listing: "https://www.agensi.io/skills/facturafacilai-invoice-assistant",
+    related: {
+      title: ["Aplicación relacionada", "Related application"],
+      url: "https://github.com/LarryJVargas/FacturaFacilAI",
+    },
   },
   {
     slug: "retailflow-ai",

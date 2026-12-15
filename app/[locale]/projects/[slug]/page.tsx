@@ -19,6 +19,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ locale: 
     <p className="intro">{tr(locale, project.summary)}</p>
     <div className="asset-row">
       {project.demo && <AssetLink locale={locale} href={project.demo} title={tr(locale, ["Ver demo", "Live demo"])} />}
+      {project.listing && <AssetLink locale={locale} href={project.listing} title={tr(locale, ["Ver en Agensi", "View on Agensi"])} />}
+      {project.related && <AssetLink locale={locale} href={project.related.url} title={tr(locale, project.related.title)} />}
       {project.release && <AssetLink locale={locale} href={project.release.url} title={`GitHub Release ${project.release.version}`} />}
       {project.source && <AssetLink locale={locale} href={project.source} title={tr(locale, ["Código fuente", "Source code"])} />}
     </div>

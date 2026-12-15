@@ -42,6 +42,7 @@ export function ProjectCarousel({ locale }: { locale: Locale }) {
               <p className="muted project-summary">{tr(locale, project.summary)}</p>
               <Link className="text-link" href={`/${locale}/projects/${project.slug}`}>{tr(locale, labels.caseStudy)} <ArrowUpRight size={15} aria-hidden="true" /></Link>
               {project.demo && <a className="text-link" style={{ marginInlineStart: 12 }} href={project.demo}>{tr(locale, ["Ver demo", "Live demo"])} <ArrowUpRight size={15} aria-hidden="true" /></a>}
+              {project.listing && <a className="text-link" style={{ marginInlineStart: 12 }} href={project.listing} target="_blank" rel="noreferrer">{tr(locale, ["Ver en Agensi", "View on Agensi"])} <ArrowUpRight size={15} aria-hidden="true" /></a>}
             </div>
           ))}
         </div>
@@ -50,7 +51,7 @@ export function ProjectCarousel({ locale }: { locale: Locale }) {
         <div className="carousel-dots">{projects.map((project, index) => (
           <button type="button" key={project.slug} disabled={!carousel} onClick={() => carousel?.scrollTo(index)} aria-label={project.title} aria-current={index === active ? "true" : undefined}><span /></button>
         ))}</div>
-        <span className="eyebrow" aria-live="polite">{String(active + 1).padStart(2, "0")} / 04 <span className="sr-only">{projects[active].title}</span></span>
+        <span className="eyebrow" aria-live="polite">{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")} <span className="sr-only">{projects[active].title}</span></span>
       </div>
     </section>
   );
